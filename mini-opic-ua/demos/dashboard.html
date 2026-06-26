@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OPC UA Dashboard — Factory Line Monitoring</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; background: #1a1a2e; color: #e0e0e0; }
+  h1 { color: #4cc9f0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .card { background: #16213e; border-radius: 8px; padding: 16px; border: 1px solid #0f3460; }
+  .card h3 { margin: 0 0 8px 0; color: #4cc9f0; font-size: 14px; }
+  .value { font-size: 32px; font-weight: bold; }
+  .good { color: #06d6a0; } .warn { color: #ffd166; } .bad { color: #ef476f; }
+  .bar { height: 8px; background: #0f3460; border-radius: 4px; margin-top: 8px; }
+  .bar-fill { height: 100%; border-radius: 4px; transition: width 0.5s; }
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+  th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid #0f3460; }
+  th { color: #4cc9f0; font-size: 12px; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; }
+  .tag-opcua { background: #4cc9f0; color: #1a1a2e; }
+</style>
+</head>
+<body>
+<h1><span class="tag tag-opcua">OPC UA</span> Factory Line Dashboard</h1>
+
+<div class="grid">
+  <div class="card">
+    <h3>OEE (Overall Equipment Effectiveness)</h3>
+    <div class="value good">87.2%</div>
+    <div class="bar"><div class="bar-fill" style="width:87.2%;background:#06d6a0"></div></div>
+  </div>
+  <div class="card">
+    <h3>Production Rate</h3>
+    <div class="value">3.4 <small style="font-size:14px">units/min</small></div>
+  </div>
+  <div class="card">
+    <h3>Machine Utilization</h3>
+    <div class="value good">92.7%</div>
+    <div class="bar"><div class="bar-fill" style="width:92.7%;background:#06d6a0"></div></div>
+  </div>
+  <div class="card">
+    <h3>Quality Rate (FPY)</h3>
+    <div class="value good">98.1%</div>
+  </div>
+  <div class="card">
+    <h3>Temperature</h3>
+    <div class="value warn">28.5°C</div>
+  </div>
+  <div class="card">
+    <h3>Vibration</h3>
+    <div class="value good">1.2 <small>mm/s</small></div>
+  </div>
+  <div class="card">
+    <h3>Downtime Today</h3>
+    <div class="value warn">35 <small>min</small></div>
+  </div>
+  <div class="card">
+    <h3>Line Status</h3>
+    <div class="value good">RUNNING</div>
+  </div>
+</div>
+
+<h2 style="margin-top:24px;color:#4cc9f0">OPC UA Node Browser</h2>
+<table>
+  <tr><th>NodeId</th><th>BrowseName</th><th>NodeClass</th><th>Value</th><th>Status</th></tr>
+  <tr><td>ns=1;i=2001</td><td>Temperature</td><td>Variable</td><td>28.5</td><td><span class="good">Good</span></td></tr>
+  <tr><td>ns=1;i=2002</td><td>Setpoint</td><td>Variable</td><td>25.5</td><td><span class="good">Good</span></td></tr>
+  <tr><td>ns=1;i=2003</td><td>Status</td><td>Variable</td><td>1 (RUNNING)</td><td><span class="good">Good</span></td></tr>
+  <tr><td>ns=1;i=2004</td><td>Energy_Meter</td><td>Variable</td><td>80.0 kW</td><td><span class="good">Good</span></td></tr>
+  <tr><td>ns=1;i=2005</td><td>Power_Factor</td><td>Variable</td><td>0.800</td><td><span class="warn">Uncertain</span></td></tr>
+</table>
+
+<p style="margin-top:24px;color:#888;font-size:12px">
+  mini-opic-ua OPC UA Library | IEC 62541 | ISO 22400 KPI Monitoring | Toyota Production System
+</p>
+</body>
+</html>
